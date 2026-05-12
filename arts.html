@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="th">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>กลุ่มสาระศิลปะ - โรงเรียนไชยปราการ</title>
+    <link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #1a2a6c;
+            --secondary-color: #e67e22;
+            /* ปรับโทนสีส้มทองให้เข้ากับงานศิลปะ */
+            --bg-light: #f4f7f6;
+            --text-dark: #2c3e50;
+        }
+
+        body {
+            font-family: 'Sarabun', sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: var(--bg-light);
+            color: var(--text-dark);
+            line-height: 1.8;
+        }
+
+        /* --- Top Bar --- */
+        .top-bar {
+            background-color: #ffffff;
+            padding: 10px 0;
+            font-size: 14px;
+            border-bottom: 1px solid #eee;
+        }
+
+        .top-bar-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            padding: 0 20px;
+        }
+
+        /* --- Banner --- */
+        .banner {
+            width: 100%;
+            background-color: white;
+        }
+
+        .banner img {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            display: block;
+            height: auto;
+        }
+
+        /* --- Navbar (Glassmorphism) --- */
+        .navbar {
+            background-color: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            list-style: none;
+            padding: 0;
+            justify-content: center;
+        }
+
+        .nav-item {
+            position: relative;
+        }
+
+        .nav-item a {
+            display: block;
+            padding: 20px 25px;
+            color: var(--primary-color);
+            text-decoration: none;
+            font-weight: 700;
+            transition: all 0.3s ease;
+            border-bottom: 3px solid transparent;
+        }
+
+        .nav-item a:hover {
+            color: var(--secondary-color);
+            border-bottom: 3px solid var(--secondary-color);
+            background: rgba(230, 126, 34, 0.05);
+        }
+
+        /* Dropdown */
+        .dropdown-content {
+            display: none;
+            position: absolute;
+            background-color: white;
+            min-width: 250px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+            border-radius: 0 0 8px 8px;
+            border-top: 4px solid var(--secondary-color);
+        }
+
+        .dropdown-content a {
+            color: var(--text-dark) !important;
+            padding: 12px 20px;
+            border-bottom: 1px solid #eee;
+            font-weight: 400;
+            text-decoration: none;
+            display: block;
+        }
+
+        .nav-item:hover .dropdown-content {
+            display: block;
+            animation: fadeIn 0.3s ease;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* --- Content Area --- */
+        .content {
+            max-width: 1200px;
+            margin: 40px auto;
+            background: white;
+            padding: 50px 40px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+        }
+
+        h2 {
+            color: var(--primary-color);
+            text-align: center;
+            font-size: 2rem;
+            margin-bottom: 50px;
+            position: relative;
+        }
+
+        h2::after {
+            content: '';
+            display: block;
+            width: 80px;
+            height: 4px;
+            background: var(--secondary-color);
+            margin: 15px auto;
+        }
+
+        /* --- Staff Layout --- */
+        .staff-section {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 40px;
+        }
+
+        .staff-card {
+            background: #fff;
+            padding: 15px;
+            border: 1px solid #f0f0f0;
+            border-radius: 12px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.03);
+            transition: all 0.3s ease;
+        }
+
+        .staff-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+            border-color: var(--secondary-color);
+        }
+
+        .staff-card img {
+            width: 100%;
+            max-width: 400px;
+            height: auto;
+            border-radius: 8px;
+            display: block;
+        }
+
+        .staff-row {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            flex-wrap: wrap;
+            width: 100%;
+        }
+
+        /* --- Footer --- */
+        footer {
+            text-align: center;
+            padding: 40px 20px;
+            background: #222;
+            color: #eee;
+        }
+
+        @media (max-width: 768px) {
+            .nav-container {
+                flex-wrap: wrap;
+            }
+
+            .content {
+                padding: 30px 15px;
+                margin: 20px;
+            }
+
+            .staff-row {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .staff-card {
+                width: 90%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="top-bar">
+        <div class="top-bar-container">
+            <div id="current-date"></div>
+            <div>กลุ่มสาระการเรียนรู้ศิลปะ</div>
+        </div>
+    </div>
+
+    <div class="banner">
+        <img src="https://chaiprakarn.ac.th/wp-content/uploads/2025/08/cropped-S__9896022.jpg"
+            alt="Banner โรงเรียนไชยปราการ">
+    </div>
+
+    <nav class="navbar">
+        <ul class="nav-container">
+            <li class="nav-item"><a href="index.html">หน้าแรก</a></li>
+
+            <li class="nav-item dropdown">
+                <a href="#">ข้อมูลโรงเรียน ▾</a>
+                <div class="dropdown-content">
+                    <a href="history.html">ประวัติโรงเรียน</a>
+                    <a href="basic-info.html">ข้อมูลเบื้องต้น</a>
+                    <a href="vision.html">วิสัยทัศน์ พันธกิจ</a>
+                    <a href="strategy.html">แผนกลยุทธ์</a>
+                    <a href="structure.html">ผังโครงสร้างบริหารงาน</a>
+                    <a href="directors.html">ทำเนียบผู้บริหาร</a>
+                </div>
+            </li>
+
+            <li class="nav-item dropdown">
+                <a href="#">ข้อมูลบุคลากร ▾</a>
+                <div class="dropdown-content">
+                    <a href="admin-team.html">ผู้บริหาร</a>
+                    <a href="career.html">กลุ่มสาระการงานอาชีพ</a>
+                    <a href="arts.html"
+                        style="color: var(--secondary-color) !important; font-weight: bold;">กลุ่มสาระศิลปะ</a>
+                    <a href="health.html">กลุ่มสาระสุขศึกษา และพลศึกษา</a>
+                    <a href="foreign.html">กลุ่มสาระภาษาต่างประเทศ</a>
+                    <a href="math.html">กลุ่มสาระคณิตศาสตร์</a>
+                    <a href="thai.html">กลุ่มสาระภาษาไทย</a>
+                    <a href="social.html">กลุ่มสาระสังคมศึกษา ศาสนา และวัฒนธรรม</a>
+                    <a href="science.html">กลุ่มสาระวิทยาศาสตร์และเทคโนโลยี</a>
+                </div>
+            </li>
+
+            <li class="nav-item"><a href="news.html">จดหมายข่าว</a></li>
+            <li class="nav-item"><a href="contact.html">ติดต่อเรา</a></li>
+        </ul>
+    </nav>
+
+    <div class="content">
+        <h2>บุคลากรกลุ่มสาระการเรียนรู้ศิลปะ</h2>
+
+        <div class="staff-section">
+            <!-- หัวหน้ากลุ่มสาระ -->
+            <div class="staff-card">
+                <img src="https://chaiprakarn.ac.th/wp-content/uploads/2024/01/LINE_ALBUM_%E0%B8%A3%E0%B8%B9%E0%B8%9B%E0%B8%9A%E0%B8%B8%E0%B8%84%E0%B8%A5%E0%B8%B2%E0%B8%81%E0%B8%A3%E0%B8%84%E0%B8%A3%E0%B8%B1%E0%B8%9A_%E0%B9%92%E0%B9%94%E0%B9%90%E0%B9%91%E0%B9%90%E0%B9%99_15.jpg"
+                    alt="บุคลากรศิลปะ 1">
+            </div>
+
+            <!-- สมาชิกในกลุ่มสาระ -->
+            <div class="staff-row">
+                <div class="staff-card">
+                    <img src="https://chaiprakarn.ac.th/wp-content/uploads/2024/01/LINE_ALBUM_%E0%B8%A3%E0%B8%B9%E0%B8%9B%E0%B8%9A%E0%B8%B8%E0%B8%84%E0%B8%A5%E0%B8%B2%E0%B8%81%E0%B8%A3%E0%B8%84%E0%B8%A3%E0%B8%B1%E0%B8%9A_%E0%B9%92%E0%B9%94%E0%B9%90%E0%B9%91%E0%B9%90%E0%B9%99_14.jpg"
+                        alt="บุคลากรศิลปะ 2">
+                </div>
+                <div class="staff-card">
+                    <img src="https://chaiprakarn.ac.th/wp-content/uploads/2024/01/LINE_ALBUM_%E0%B8%A3%E0%B8%B9%E0%B8%9B%E0%B8%9A%E0%B8%B8%E0%B8%84%E0%B8%A5%E0%B8%B2%E0%B8%81%E0%B8%A3%E0%B8%84%E0%B8%A3%E0%B8%B1%E0%B8%9A_%E0%B9%92%E0%B9%94%E0%B9%90%E0%B9%91%E0%B9%90%E0%B9%99_13.jpg"
+                        alt="บุคลากรศิลปะ 3">
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        &copy; <span id="year"></span> โรงเรียนไชยปราการ สำนักงานเขตพื้นที่การศึกษามัธยมศึกษาเชียงใหม่
+    </footer>
+
+    <script>
+        const d = new Date();
+        document.getElementById("year").innerHTML = d.getFullYear() + 543;
+        const options = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
+        document.getElementById("current-date").innerHTML = d.toLocaleDateString('th-TH', options);
+    </script>
+
+</body>
+
+</html>

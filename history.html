@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="th">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ประวัติโรงเรียน | โรงเรียนไชยปราการ</title>
+    <link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #1a2a6c;
+            --secondary-color: #b4941d;
+            --bg-light: #f4f7f6;
+            --text-dark: #2c3e50;
+        }
+
+        body {
+            font-family: 'Sarabun', sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: var(--bg-light);
+            color: var(--text-dark);
+            line-height: 1.8;
+        }
+
+        /* --- Header & Top Bar --- */
+        .top-bar {
+            background-color: var(--primary-color);
+            color: white;
+            padding: 8px 0;
+            font-size: 13px;
+            border-bottom: 2px solid var(--secondary-color);
+        }
+
+        .top-bar-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            padding: 0 20px;
+        }
+
+        .banner {
+            width: 100%;
+            height: 300px;
+            overflow: hidden;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .banner img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            filter: brightness(60%);
+        }
+
+        .banner-text {
+            position: absolute;
+            color: white;
+            text-align: center;
+        }
+
+        .banner-text h1 {
+            font-size: 2.5rem;
+            margin: 0;
+            text-shadow: 2px 2px 10px rgba(0, 0, 0, 0.5);
+        }
+
+        /* --- Navbar --- */
+        .navbar {
+            background-color: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 15px rgba(0,0,0,0.1);
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            list-style: none;
+            padding: 0;
+            justify-content: center;
+        }
+
+        .nav-item a {
+            display: block;
+            padding: 20px 25px;
+            color: var(--primary-color);
+            text-decoration: none;
+            font-weight: 700;
+            transition: all 0.3s ease;
+            border-bottom: 3px solid transparent;
+        }
+
+        .nav-item a:hover {
+            color: var(--secondary-color);
+            border-bottom: 3px solid var(--secondary-color);
+            background: rgba(180, 148, 29, 0.05);
+        }
+
+        /* Dropdown ปรับปรุงใหม่ */
+        .dropdown-content {
+            display: none;
+            position: absolute;
+            background-color: white;
+            min-width: 250px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+            border-radius: 0 0 8px 8px;
+            border-top: 4px solid var(--secondary-color);
+        }
+
+        .dropdown-content a {
+            color: var(--text-dark) !important;
+            padding: 12px 20px;
+            border-bottom: 1px solid #eee;
+            font-weight: 400;
+        }
+
+        .nav-item:hover .dropdown-content {
+            display: block;
+            animation: fadeIn 0.3s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* --- Content Area --- */
+        .content {
+            max-width: 1000px;
+            margin: -40px auto 50px;
+            position: relative;
+            background: white;
+            padding: 50px;
+            border-radius: 15px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+        }
+
+        h2 {
+            color: var(--primary-color);
+            text-align: center;
+            font-size: 2.2rem;
+            margin-bottom: 40px;
+        }
+
+        h2::after {
+            content: '';
+            display: block;
+            width: 60px;
+            height: 4px;
+            background: var(--secondary-color);
+            margin: 10px auto;
+        }
+
+        .history-intro {
+            display: grid;
+            grid-template-columns: 1fr 1.5fr;
+            gap: 40px;
+            margin-bottom: 50px;
+            align-items: center;
+        }
+
+        .history-image img {
+            width: 100%;
+            border-radius: 12px;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.15);
+            border: 5px solid white;
+        }
+
+        /* --- Timeline Style --- */
+        .timeline {
+            border-left: 3px solid var(--primary-color);
+            margin-left: 20px;
+            padding-left: 30px;
+            position: relative;
+        }
+
+        .timeline-item {
+            margin-bottom: 30px;
+            position: relative;
+        }
+
+        .timeline-item::before {
+            content: '';
+            width: 15px;
+            height: 15px;
+            background: var(--secondary-color);
+            border: 3px solid white;
+            border-radius: 50%;
+            position: absolute;
+            left: -42px;
+            top: 5px;
+            box-shadow: 0 0 5px rgba(0, 0, 0, 0.2);
+        }
+
+        .year-label {
+            font-weight: bold;
+            color: var(--primary-color);
+            font-size: 1.2rem;
+            display: block;
+            margin-bottom: 5px;
+        }
+
+        /* --- Footer --- */
+        footer {
+            background: var(--primary-color);
+            color: white;
+            padding: 40px 20px;
+            text-align: center;
+            border-top: 5px solid var(--secondary-color);
+        }
+
+        @media (max-width: 768px) {
+            .history-intro {
+                grid-template-columns: 1fr;
+            }
+
+            .content {
+                padding: 30px;
+                margin-top: 20px;
+            }
+
+            .nav-container {
+                flex-wrap: wrap;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="top-bar">
+        <div class="top-bar-container">
+            <div>วันอังคาร, พฤษภาคม 12, 2569</div>
+            <div>โรงเรียนไชยปราการ จังหวัดเชียงใหม่</div>
+        </div>
+    </div>
+
+    <div class="banner">
+        <img src="https://chaiprakarn.ac.th/wp-content/uploads/2025/08/cropped-S__9896022.jpg" alt="Banner">
+        <div class="banner-text">
+            <h1>ประวัติโรงเรียน</h1>
+            <p>รากฐานการศึกษา พัฒนาสู่สากล</p>
+        </div>
+    </div>
+
+    <nav class="navbar">
+        <ul class="nav-container">
+            <li class="nav-item"><a href="index.html">หน้าแรก</a></li>
+            <li class="nav-item dropdown">
+                <a href="#">ข้อมูลโรงเรียน ▾</a>
+                <div class="dropdown-content">
+                    <a href="history.html">ประวัติโรงเรียน</a>
+                    <a href="basic-info.html">ข้อมูลเบื้องต้น</a>
+                    <a href="vision.html">วิสัยทัศน์ พันธกิจ</a>
+                    <a href="strategy.html">แผนกลยุทธ์</a>
+                    <a href="structure.html">ผังโครงสร้างบริหารงาน</a>
+                    <a href="directors.html">ทำเนียบผู้บริหาร</a>
+                </div>
+            </li>
+            <li class="nav-item dropdown">
+                <a href="#">ข้อมูลบุคลากร ▾</a>
+                <div class="dropdown-content">
+                    <a href="admin-team.html">ผู้บริหาร</a>
+                    <a href="career.html">กลุ่มสาระการงานอาชีพ</a>
+                    <a href="arts.html">กลุ่มสาระศิลปะ</a>
+                    <a href="health.html">กลุ่มสาระสุขศึกษา และพลศึกษา</a>
+                    <a href="foreign.html">กลุ่มสาระภาษาต่างประเทศ</a>
+                    <a href="math.html">กลุ่มสาระคณิตศาสตร์</a>
+                    <a href="thai.html">กลุ่มสาระภาษาไทย</a>
+                    <a href="social.html">กลุ่มสาระสังคมศึกษา ศาสนา และวัฒนธรรม</a>
+                    <a href="science.html">กลุ่มสาระวิทยาศาสตร์และเทคโนโลยี</a>
+                </div>
+            </li>
+            <li class="nav-item"><a href="news.html">จดหมายข่าว</a></li>
+            <li class="nav-item"><a href="contact.html">ติดต่อเรา</a></li>
+        </ul>
+    </nav>
+
+    <div class="content">
+        <h2>ความเป็นมาของโรงเรียน</h2>
+
+        <div class="history-intro">
+            <div class="history-image">
+                <img src="https://scontent.fnak1-1.fna.fbcdn.net/v/t39.30808-6/309042375_400028922293419_1513609804670230482_n.png?_nc_cat=109&ccb=1-7&_nc_sid=2a1932&_nc_ohc=cTbfJ2N-zHwQ7kNvwEo59q6&_nc_oc=AdrBH1PBePUzayvsjGTtb8jqCm-fk-a6O2WQ7ban3hUX3eNF-KRIPk-4UC7u2pmoVDY&_nc_zt=23&_nc_ht=scontent.fnak1-1.fna&_nc_gid=Q21r4ApIwxzzBzAqueG6cg&_nc_ss=7b2a8&oh=00_Af4Wrg-4RUTuHX9e1BcXnY6j-uAwaM82af7dlflVJBgJig&oe=6A09151C"
+                    alt="อาคารเรียน">
+            </div>
+            <div class="history-text">
+                <p>
+                    โรงเรียนไชยปราการ ตั้งอยู่ที่ 99 หมู่ที่ 2 ถนนสายเชียงใหม่ – ฝาง ตำบลหนองบัว อำเภอไชยปราการ
+                    จังหวัดเชียงใหม่
+                    ก่อตั้งขึ้นเมื่อปี พ.ศ. 2503
+                    บนพื้นที่ป่าช้าเก่าที่ได้รับการพัฒนาโดยความร่วมมือของชาวบ้านและส่วนราชการ
+                    โดยได้รับมอบที่ดินเพิ่มเติมจาก นายโท ลีฬหาชีวะ จนมีเนื้อที่เริ่มต้น 13 ไร่ 1 งาน 28 ตารางวา
+                </p>
+                <p>
+                    เริ่มแรกอาศัยเรียนที่ศาลาวัดสุกาวาส (วัดแม่ขิ) โดยใช้ชื่อว่า <strong>“โรงเรียนมัธยมแม่ขิ”</strong>
+                </p>
+            </div>
+        </div>
+
+        <div class="timeline">
+            <div class="timeline-item">
+                <span class="year-label">พ.ศ. 2505</span>
+                <p>สร้าง "อาคารกิมเหรียญอนุสรณ์" และเปลี่ยนชื่อเป็น "โรงเรียนแม่ขิประถมตอนปลาย"</p>
+            </div>
+            <div class="timeline-item">
+                <span class="year-label">พ.ศ. 2508</span>
+                <p>เปลี่ยนชื่อเป็น <strong>“โรงเรียนไชยปราการ”</strong> เพื่อไม่ให้สับสนกับโรงเรียนประถมต้นในพื้นที่</p>
+            </div>
+            <div class="timeline-item">
+                <span class="year-label">พ.ศ. 2517 - 2522</span>
+                <p>ขยายพื้นที่โรงเรียนจากการระดมทุนประชาชน จนมีที่ดินรวมกว่า 30 ไร่</p>
+            </div>
+            <div class="timeline-item">
+                <span class="year-label">พ.ศ. 2518</span>
+                <p>โอนสังกัดเข้ากองการมัธยมศึกษา เปิดสอนระดับมัธยมต้น (ม.ศ.1-ม.ศ.3)</p>
+            </div>
+            <div class="timeline-item">
+                <span class="year-label">พ.ศ. 2532 - ปัจจุบัน</span>
+                <p>ยกระดับการจัดการศึกษา เปิดสอนตั้งแต่ระดับมัธยมศึกษาตอนต้นถึงตอนปลายอย่างเต็มรูปแบบ</p>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <p>&copy; 2026 โรงเรียนไชยปราการ<br>
+            สำนักงานเขตพื้นที่การศึกษามัธยมศึกษาเชียงใหม่</p>
+    </footer>
+
+</body>
+
+</html>

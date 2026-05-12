@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="th">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>กลุ่มสาระวิทยาศาสตร์และเทคโนโลยี - โรงเรียนไชยปราการ</title>
+    <link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --navy: #1a2a6c;
+            --gold: #d4af37;
+            --gold-light: #f4e1a1;
+            --bg-light: #f8f9fa;
+        }
+
+        body {
+            font-family: 'Sarabun', sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: var(--bg-light);
+            color: #333;
+        }
+
+        /* Top Bar */
+        .top-bar {
+            background-color: #ffffff;
+            padding: 10px 0;
+            font-size: 14px;
+            border-bottom: 3px solid var(--gold);
+        }
+
+        .top-bar-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            padding: 0 20px;
+        }
+
+        /* Banner */
+        .banner {
+            width: 100%;
+            background-color: white;
+            text-align: center;
+        }
+
+        .banner img {
+            width: 100%;
+            max-width: 1200px;
+            height: auto;
+            display: block;
+            margin: 0 auto;
+        }
+
+        /* Navbar */
+        .navbar {
+            background-color: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 15px rgba(0,0,0,0.1);
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            list-style: none;
+            padding: 0;
+            justify-content: center;
+        }
+
+        .nav-item a {
+            display: block;
+            padding: 20px 25px;
+            color: var(--primary-color);
+            text-decoration: none;
+            font-weight: 700;
+            transition: all 0.3s ease;
+            border-bottom: 3px solid transparent;
+        }
+
+        .nav-item a:hover {
+            color: var(--secondary-color);
+            border-bottom: 3px solid var(--secondary-color);
+            background: rgba(180, 148, 29, 0.05);
+        }
+
+        /* Dropdown ปรับปรุงใหม่ */
+        .dropdown-content {
+            display: none;
+            position: absolute;
+            background-color: white;
+            min-width: 250px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+            border-radius: 0 0 8px 8px;
+            border-top: 4px solid var(--secondary-color);
+        }
+
+        .dropdown-content a {
+            color: var(--text-dark) !important;
+            padding: 12px 20px;
+            border-bottom: 1px solid #eee;
+            font-weight: 400;
+        }
+
+        .nav-item:hover .dropdown-content {
+            display: block;
+            animation: fadeIn 0.3s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Content Area */
+        .content {
+            max-width: 1200px;
+            margin: 40px auto;
+            background: white;
+            padding: 50px 30px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+        }
+
+        h2 {
+            color: var(--navy);
+            text-align: center;
+            font-size: 28px;
+            margin-bottom: 50px;
+            position: relative;
+            padding-bottom: 15px;
+        }
+
+        h2::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 4px;
+            background: var(--gold);
+            border-radius: 2px;
+        }
+
+        /* Staff Section */
+        .staff-section {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 40px;
+        }
+
+        .staff-row {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            flex-wrap: wrap;
+            width: 100%;
+        }
+
+        .staff-card {
+            background: #fff;
+            padding: 15px;
+            border: 1px solid #e0e0e0;
+            border-radius: 15px;
+            box-shadow: 0 8px 15px rgba(0, 0, 0, 0.06);
+            transition: 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            text-align: center;
+            width: 280px;
+        }
+
+        .staff-card:hover {
+            transform: translateY(-12px);
+            border-color: var(--gold);
+            box-shadow: 0 15px 30px rgba(26, 42, 108, 0.15);
+        }
+
+        /* หัวหน้ากลุ่มสาระเน้นสีทอง */
+        .head-card {
+            border: 2px solid var(--gold);
+            background: linear-gradient(180deg, #ffffff 0%, #fffdf5 100%);
+        }
+
+        .staff-card img {
+            width: 100%;
+            height: 380px;
+            object-fit: cover;
+            object-position: top;
+            border-radius: 10px;
+            display: block;
+            margin-bottom: 15px;
+            border: 1px solid #eee;
+        }
+
+        .staff-name {
+            font-weight: bold;
+            color: var(--navy);
+            margin-top: 10px;
+            font-size: 1.1rem;
+        }
+
+        .staff-pos {
+            color: var(--gold);
+            font-size: 0.9rem;
+            margin-top: 5px;
+            font-weight: bold;
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 40px;
+            background: var(--navy);
+            color: #fff;
+            margin-top: 80px;
+            border-top: 5px solid var(--gold);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .staff-card { width: 100%; max-width: 300px; }
+            .nav-container { flex-direction: column; }
+            .content { padding: 30px 15px; }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="top-bar">
+        <div class="top-bar-container">
+            <div id="current-date"></div>
+            <div style="font-weight: bold; color: var(--navy);">SCIENCE & TECHNOLOGY DEPARTMENT</div>
+        </div>
+    </div>
+
+    <div class="banner">
+        <img src="https://chaiprakarn.ac.th/wp-content/uploads/2025/08/cropped-S__9896022.jpg" alt="Banner โรงเรียนไชยปราการ">
+    </div>
+
+    <nav class="navbar">
+        <ul class="nav-container">
+            <li class="nav-item"><a href="index.html">หน้าแรก</a></li>
+            <li class="nav-item dropdown">
+                <a href="#">ข้อมูลโรงเรียน</a>
+                <div class="dropdown-content">
+                    <a href="history.html">ประวัติโรงเรียน</a>
+                    <a href="basic-info.html">ข้อมูลเบื้องต้น</a>
+                    <a href="vision.html">วิสัยทัศน์ พันธกิจ เป้าประสงค์</a>
+                    <a href="strategy.html">แผนกลยุทธ์</a>
+                    <a href="structure.html">ผังโครงสร้างบริหารงาน</a>
+                    <a href="directors.html">ทำเนียบผู้บริหาร</a>
+                </div>
+            </li>
+            <li class="nav-item dropdown">
+                <a href="#">ข้อมูลบุคลากร</a>
+                <div class="dropdown-content">
+                    <a href="admin-team.html">ผู้บริหาร</a>
+                    <a href="career.html">กลุ่มสาระการงานอาชีพ</a>
+                    <a href="arts.html">กลุ่มสาระศิลปะ</a>
+                    <a href="health.html">กลุ่มสาระสุขศึกษา และพลศึกษา</a>
+                    <a href="foreign.html">กลุ่มสาระภาษาต่างประเทศ</a>
+                    <a href="math.html">กลุ่มสาระคณิตศาสตร์</a>
+                    <a href="thai.html">กลุ่มสาระภาษาไทย</a>
+                    <a href="social.html">กลุ่มสาระสังคมศึกษา ศาสนา และวัฒนธรรม</a>
+                    <a href="science.html">กลุ่มสาระวิทยาศาสตร์และเทคโนโลยี</a>
+                </div>
+            </li>
+            <li class="nav-item"><a href="news.html">จดหมายข่าว</a></li>
+            <li class="nav-item"><a href="contact.html">ติดต่อเรา</a></li>
+        </ul>
+    </nav>
+
+    <div class="content">
+        <h2>บุคลากรกลุ่มสาระการเรียนรู้วิทยาศาสตร์และเทคโนโลยี</h2>
+
+        <div class="staff-section">
+            <!-- หัวหน้ากลุ่มสาระ -->
+            <div class="staff-card head-card">
+                <img src="https://chaiprakarn.ac.th/wp-content/uploads/2024/01/LINE_ALBUM_%E0%B8%A3%E0%B8%B9%E0%B8%9B%E0%B8%9A%E0%B8%B8%E0%B8%84%E0%B8%A5%E0%B8%B2%E0%B8%81%E0%B8%A3%E0%B8%84%E0%B8%A3%E0%B8%B1%E0%B8%9A_%E0%B9%92%E0%B9%94%E0%B9%90%E0%B9%91%E0%B9%90%E0%B9%99_47.jpg" alt="หัวหน้ากลุ่มสาระ">
+                <div class="staff-name">ชื่อ-นามสกุล หัวหน้าสาระ</div>
+                <div class="staff-pos">หัวหน้ากลุ่มสาระวิทยาศาสตร์ฯ</div>
+            </div>
+
+            <!-- แถวที่ 1 -->
+            <div class="staff-row">
+                <div class="staff-card">
+                    <img src="https://chaiprakarn.ac.th/wp-content/uploads/2024/01/LINE_ALBUM_%E0%B8%A3%E0%B8%B9%E0%B8%9B%E0%B8%9A%E0%B8%B8%E0%B8%84%E0%B8%A5%E0%B8%B2%E0%B8%81%E0%B8%A3%E0%B8%84%E0%B8%A3%E0%B8%B1%E0%B8%9A_%E0%B9%92%E0%B9%94%E0%B9%90%E0%B9%91%E0%B9%90%E0%B9%99_53.jpg">
+                    <div class="staff-name">ชื่อ-นามสกุล บุคลากร</div>
+                    <div class="staff-pos">ครูวิทยฐานะชำนาญการ</div>
+                </div>
+                <div class="staff-card">
+                    <img src="https://chaiprakarn.ac.th/wp-content/uploads/2024/01/LINE_ALBUM_%E0%B8%A3%E0%B8%B9%E0%B8%9B%E0%B8%9A%E0%B8%B8%E0%B8%84%E0%B8%A5%E0%B8%B2%E0%B8%81%E0%B8%A3%E0%B8%84%E0%B8%A3%E0%B8%B1%E0%B8%9A_%E0%B9%92%E0%B9%94%E0%B9%90%E0%B9%91%E0%B9%90%E0%B9%99_50.jpg">
+                    <div class="staff-name">ชื่อ-นามสกุล บุคลากร</div>
+                    <div class="staff-pos">ครูวิทยฐานะชำนาญการ</div>
+                </div>
+                <div class="staff-card">
+                    <img src="https://chaiprakarn.ac.th/wp-content/uploads/2024/01/LINE_ALBUM_%E0%B8%A3%E0%B8%B9%E0%B8%9B%E0%B8%9A%E0%B8%B8%E0%B8%84%E0%B8%A5%E0%B8%B2%E0%B8%81%E0%B8%A3%E0%B8%84%E0%B8%A3%E0%B8%B1%E0%B8%9A_%E0%B9%92%E0%B9%94%E0%B9%90%E0%B9%91%E0%B9%90%E0%B9%99_52.jpg">
+                    <div class="staff-name">ชื่อ-นามสกุล บุคลากร</div>
+                    <div class="staff-pos">ครูวิทยฐานะชำนาญการ</div>
+                </div>
+            </div>
+
+            <!-- แถวที่ 2 -->
+            <div class="staff-row">
+                <div class="staff-card">
+                    <img src="https://chaiprakarn.ac.th/wp-content/uploads/2024/01/LINE_ALBUM_%E0%B8%A3%E0%B8%B9%E0%B8%9B%E0%B8%9A%E0%B8%B8%E0%B8%84%E0%B8%A5%E0%B8%B2%E0%B8%81%E0%B8%A3%E0%B8%84%E0%B8%A3%E0%B8%B1%E0%B8%9A_%E0%B9%92%E0%B9%94%E0%B9%90%E0%B9%91%E0%B9%90%E0%B9%99_49.jpg">
+                    <div class="staff-name">ชื่อ-นามสกุล บุคลากร</div>
+                    <div class="staff-pos">ครูวิทยฐานะชำนาญการ</div>
+                </div>
+                <div class="staff-card">
+                    <img src="https://chaiprakarn.ac.th/wp-content/uploads/2024/01/LINE_ALBUM_%E0%B8%A3%E0%B8%B9%E0%B8%9B%E0%B8%9A%E0%B8%B8%E0%B8%84%E0%B8%A5%E0%B8%B2%E0%B8%81%E0%B8%A3%E0%B8%84%E0%B8%A3%E0%B8%B1%E0%B8%9A_%E0%B9%92%E0%B9%94%E0%B9%90%E0%B9%91%E0%B9%90%E0%B9%99_48.jpg">
+                    <div class="staff-name">ชื่อ-นามสกุล บุคลากร</div>
+                    <div class="staff-pos">ครูวิทยฐานะชำนาญการ</div>
+                </div>
+                <div class="staff-card">
+                    <img src="https://chaiprakarn.ac.th/wp-content/uploads/2024/01/LINE_ALBUM_%E0%B8%A3%E0%B8%B9%E0%B8%9B%E0%B8%9A%E0%B8%B8%E0%B8%84%E0%B8%A5%E0%B8%B2%E0%B8%81%E0%B8%A3%E0%B8%84%E0%B8%A3%E0%B8%B1%E0%B8%9A_%E0%B9%92%E0%B9%94%E0%B9%90%E0%B9%91%E0%B9%90%E0%B9%99_54.jpg">
+                    <div class="staff-name">ชื่อ-นามสกุล บุคลากร</div>
+                    <div class="staff-pos">ครูวิทยฐานะชำนาญการ</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <p>&copy; <span id="year"></span> โรงเรียนไชยปราการ</p>
+        <p style="font-size: 0.8rem; opacity: 0.7;">สำนักงานเขตพื้นที่การศึกษามัธยมศึกษาเชียงใหม่</p>
+    </footer>
+
+    <script>
+        const d = new Date();
+        document.getElementById("year").innerHTML = d.getFullYear() + 543;
+        const options = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
+        document.getElementById("current-date").innerHTML = d.toLocaleDateString('th-TH', options);
+    </script>
+</body>
+
+</html>

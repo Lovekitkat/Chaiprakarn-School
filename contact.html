@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="th">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ติดต่อเรา - โรงเรียนไชยปราการ</title>
+    <link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;700&display=swap" rel="stylesheet">
+    <style>
+        /* --- ตัวแปรสีหลัก --- */
+        :root {
+            --primary-color: #1a2a6c;
+            /* Navy Blue */
+            --secondary-color: #b4941d;
+            /* Gold */
+            --text-dark: #333;
+            --text-light: #666;
+            --bg-light: #f8f9fa;
+        }
+
+        /* --- โครงสร้างหลัก --- */
+        body {
+            font-family: 'Sarabun', sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: var(--bg-light);
+            color: var(--text-dark);
+            line-height: 1.6;
+        }
+
+        /* --- ส่วนหัว (Banner) --- */
+        .banner {
+            width: 100%;
+            background-color: white;
+            text-align: center;
+        }
+
+        .banner img {
+            width: 100%;
+            max-width: 1200px;
+            height: auto;
+            display: block;
+            margin: 0 auto;
+        }
+
+        /* --- เมนู (Navbar) ปรับปรุงใหม่ตาม Feature --- */
+        .navbar {
+            background-color: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            list-style: none;
+            padding: 0;
+            justify-content: center;
+        }
+
+        .nav-item {
+            position: relative;
+        }
+
+        .nav-item a {
+            display: block;
+            padding: 20px 25px;
+            color: var(--primary-color);
+            text-decoration: none;
+            font-weight: 700;
+            transition: all 0.3s ease;
+            border-bottom: 3px solid transparent;
+        }
+
+        .nav-item a:hover {
+            color: var(--secondary-color);
+            border-bottom: 3px solid var(--secondary-color);
+            background: rgba(180, 148, 29, 0.05);
+        }
+
+        /* Dropdown ปรับปรุงใหม่ */
+        .dropdown-content {
+            display: none;
+            position: absolute;
+            background-color: white;
+            min-width: 250px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+            border-radius: 0 0 8px 8px;
+            border-top: 4px solid var(--secondary-color);
+            left: 0;
+        }
+
+        .dropdown-content a {
+            color: var(--text-dark) !important;
+            padding: 12px 20px;
+            border-bottom: 1px solid #eee;
+            font-weight: 400;
+            border-bottom: 1px solid #f5f5f5;
+        }
+
+        .dropdown-content a:hover {
+            background-color: #fff9e6 !important;
+            color: var(--secondary-color) !important;
+            border-bottom: 1px solid var(--secondary-color);
+        }
+
+        .nav-item:hover .dropdown-content {
+            display: block;
+            animation: fadeIn 0.3s ease;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* --- ส่วนเนื้อหา --- */
+        .content {
+            max-width: 1100px;
+            margin: 40px auto;
+            background: white;
+            padding: 50px;
+            border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+        }
+
+        h2 {
+            color: var(--primary-color);
+            border-left: 6px solid var(--secondary-color);
+            padding-left: 20px;
+            margin-bottom: 40px;
+            font-size: 28px;
+        }
+
+        .contact-wrapper {
+            display: flex;
+            gap: 50px;
+            flex-wrap: wrap;
+        }
+
+        /* ฝั่งซ้าย: ข้อมูลติดต่อ */
+        .contact-info {
+            flex: 1;
+            min-width: 320px;
+        }
+
+        .contact-info h3 {
+            color: var(--primary-color);
+            margin-top: 0;
+            border-bottom: 2px solid #f1f1f1;
+            padding-bottom: 15px;
+            font-size: 22px;
+        }
+
+        .info-item {
+            margin-bottom: 20px;
+            font-size: 17px;
+            display: flex;
+            align-items: flex-start;
+        }
+
+        .info-label {
+            font-weight: bold;
+            color: var(--primary-color);
+            min-width: 90px;
+            display: inline-block;
+        }
+
+        .info-text {
+            color: var(--text-light);
+        }
+
+        /* ฝั่งขวา: แผนที่ */
+        .contact-map {
+            flex: 1;
+            min-width: 320px;
+        }
+
+        .contact-map h3 {
+            color: var(--primary-color);
+            margin-top: 0;
+            margin-bottom: 20px;
+            font-size: 22px;
+        }
+
+        .map-container {
+            width: 100%;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            border: 2px solid #eee;
+        }
+
+        .map-container iframe {
+            width: 100%;
+            display: block;
+            border: 0;
+        }
+
+        /* --- ส่วนท้าย (Footer) --- */
+        footer {
+            text-align: center;
+            padding: 40px;
+            background: var(--primary-color);
+            color: white;
+            margin-top: 60px;
+            border-top: 5px solid var(--secondary-color);
+        }
+
+        /* ปรับแต่งสำหรับมือถือ */
+        @media (max-width: 768px) {
+            .nav-container {
+                flex-wrap: wrap;
+            }
+
+            .nav-item a {
+                padding: 12px 15px;
+                font-size: 14px;
+            }
+
+            .contact-wrapper {
+                flex-direction: column;
+            }
+
+            .content {
+                padding: 25px;
+                margin: 20px;
+            }
+
+            .dropdown-content {
+                position: static;
+                box-shadow: none;
+                border: 1px solid #eee;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="banner">
+        <img src="https://chaiprakarn.ac.th/wp-content/uploads/2025/08/cropped-S__9896022.jpg"
+            alt="Banner โรงเรียนไชยปราการ">
+    </div>
+
+    <!-- Navbar ตามโครงสร้างที่คุณให้มา -->
+    <nav class="navbar">
+        <ul class="nav-container">
+            <li class="nav-item"><a href="index.html">หน้าแรก</a></li>
+            <li class="nav-item dropdown">
+                <a href="#">ข้อมูลโรงเรียน ▾</a>
+                <div class="dropdown-content">
+                    <a href="history.html">ประวัติโรงเรียน</a>
+                    <a href="basic-info.html">ข้อมูลเบื้องต้น</a>
+                    <a href="vision.html">วิสัยทัศน์ พันธกิจ</a>
+                    <a href="strategy.html">แผนกลยุทธ์</a>
+                    <a href="structure.html">ผังโครงสร้างบริหารงาน</a>
+                    <a href="directors.html">ทำเนียบผู้บริหาร</a>
+                </div>
+            </li>
+            <li class="nav-item dropdown">
+                <a href="#">ข้อมูลบุคลากร ▾</a>
+                <div class="dropdown-content">
+                    <a href="admin-team.html">ผู้บริหาร</a>
+                    <a href="career.html">กลุ่มสาระการงานอาชีพ</a>
+                    <a href="arts.html">กลุ่มสาระศิลปะ</a>
+                    <a href="health.html">กลุ่มสาระสุขศึกษา และพลศึกษา</a>
+                    <a href="foreign.html">กลุ่มสาระภาษาต่างประเทศ</a>
+                    <a href="math.html">กลุ่มสาระคณิตศาสตร์</a>
+                    <a href="thai.html">กลุ่มสาระภาษาไทย</a>
+                    <a href="social.html">กลุ่มสาระสังคมศึกษาฯ</a>
+                    <a href="science.html">กลุ่มสาระวิทยาศาสตร์ฯ</a>
+                </div>
+            </li>
+            <li class="nav-item"><a href="news.html">จดหมายข่าว</a></li>
+            <li class="nav-item"><a href="contact.html">ติดต่อเรา</a></li>
+        </ul>
+    </nav>
+
+    <div class="content">
+        <h2>ติดต่อเรา</h2>
+
+        <div class="contact-wrapper">
+            <div class="contact-info">
+                <h3>ข้อมูลติดต่อโรงเรียน</h3>
+                <div class="info-item">
+                    <span class="info-label">ที่อยู่ :</span>
+                    <span class="info-text">99 หมู่ 2 ตำบลหนองบัว อำเภอไชยปราการ จังหวัดเชียงใหม่ 50320</span>
+                </div>
+                <div class="info-item">
+                    <span class="info-label">โทร :</span>
+                    <span class="info-text">053-457031, 086-4291128</span>
+                </div>
+                <div class="info-item">
+                    <span class="info-label">โทรสาร :</span>
+                    <span class="info-text">053-457033</span>
+                </div>
+                <div class="info-item">
+                    <span class="info-label">มือถือ :</span>
+                    <span class="info-text">086-4291128</span>
+                </div>
+                <div class="info-item">
+                    <span class="info-label">E-Mail :</span>
+                    <span class="info-text">cpk.school@hotmail.com</span>
+                </div>
+            </div>
+
+            <div class="contact-map">
+                <h3>แผนที่ตั้งโรงเรียน</h3>
+                <div class="map-container">
+                    <iframe
+                        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3755.714110949692!2d99.13769197520185!3d19.724792131284747!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x30d0ca7c77568b19%3A0x2cc64b1b64f62bc!2z4LmC4Lij4LiH4LmA4Lij4Li14Lii4LiZ4LmE4LiK4Lii4Lib4Lij4Liy4LiB4Liy4Lij!5e0!3m2!1sth!2sth!4v1778600501596!5m2!1sth!2sth"
+                        width="600" height="400" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        &copy;
+        <script>document.write(new Date().getFullYear() + 543)</script> โรงเรียนไชยปราการ<br>
+        สำนักงานเขตพื้นที่การศึกษามัธยมศึกษาเชียงใหม่
+    </footer>
+
+</body>
+
+</html>     

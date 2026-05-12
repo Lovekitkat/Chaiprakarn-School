@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="th">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>กลุ่มสาระภาษาไทย - โรงเรียนไชยปราการ</title>
+    <link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #a01515;
+            /* สีแดงไทยเข้ม */
+            --secondary-color: #d4a017;
+            /* สีทองประดับ */
+            --bg-light: #fffaf0;
+            /* สีครีมอ่อนแบบกระดาษไทย */
+            --text-dark: #2d1a1a;
+        }
+
+        body {
+            font-family: 'Sarabun', sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: var(--bg-light);
+            color: var(--text-dark);
+            line-height: 1.8;
+        }
+
+        /* --- Top Bar --- */
+        .top-bar {
+            background-color: #ffffff;
+            padding: 10px 0;
+            font-size: 14px;
+            border-bottom: 2px solid var(--primary-color);
+        }
+
+        .top-bar-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            padding: 0 20px;
+        }
+
+        /* --- Banner --- */
+        .banner {
+            width: 100%;
+            background-color: white;
+        }
+
+        .banner img {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            display: block;
+            height: auto;
+        }
+
+        /* --- Navbar (Thai Style) --- */
+        .navbar {
+            background-color: var(--primary-color);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 15px rgba(160, 21, 21, 0.2);
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            list-style: none;
+            padding: 0;
+            justify-content: center;
+        }
+
+        .nav-item {
+            position: relative;
+        }
+
+        .nav-item a {
+            display: block;
+            padding: 18px 22px;
+            color: white;
+            text-decoration: none;
+            font-weight: 700;
+            transition: 0.3s;
+        }
+
+        .nav-item a:hover {
+            background: #7a1010;
+            color: var(--secondary-color);
+        }
+
+        /* Dropdown */
+        .dropdown-content {
+            display: none;
+            position: absolute;
+            background-color: white;
+            min-width: 260px;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+            border-top: 4px solid var(--secondary-color);
+        }
+
+        .dropdown-content a {
+            color: var(--text-dark) !important;
+            padding: 12px 20px;
+            border-bottom: 1px solid #f9ecec;
+            font-weight: 400;
+        }
+
+        .nav-item:hover .dropdown-content {
+            display: block;
+        }
+
+        /* --- Content Area --- */
+        .content {
+            max-width: 1200px;
+            margin: 40px auto;
+            background: white;
+            padding: 50px 40px;
+            border-radius: 8px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.05);
+            border: 1px solid #e0d0d0;
+        }
+
+        h2 {
+            color: var(--primary-color);
+            text-align: center;
+            font-size: 2.2rem;
+            margin-bottom: 50px;
+            position: relative;
+        }
+
+        h2::after {
+            content: "❧";
+            /* ลายไทยประดับ */
+            display: block;
+            font-size: 1.5rem;
+            color: var(--secondary-color);
+            margin-top: 10px;
+        }
+
+        /* --- Staff Layout --- */
+        .staff-section {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 40px;
+        }
+
+        .leader-card {
+            width: 100%;
+            max-width: 380px;
+            border: 4px double var(--secondary-color);
+        }
+
+        .staff-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 30px;
+            width: 100%;
+        }
+
+        .staff-card {
+            background: #fff;
+            padding: 15px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04);
+            transition: all 0.4s ease;
+            text-align: center;
+            border-bottom: 3px solid transparent;
+        }
+
+        .staff-card:hover {
+            transform: translateY(-8px);
+            border-bottom: 3px solid var(--primary-color);
+            box-shadow: 0 15px 30px rgba(160, 21, 21, 0.1);
+        }
+
+        .staff-card img {
+            width: 100%;
+            height: auto;
+            border-radius: 8px;
+            display: block;
+        }
+
+        /* --- Footer --- */
+        footer {
+            text-align: center;
+            padding: 40px 20px;
+            background: #2d1a1a;
+            color: #d0c0c0;
+            border-top: 4px solid var(--secondary-color);
+        }
+
+        @media (max-width: 768px) {
+            .nav-container {
+                flex-wrap: wrap;
+            }
+
+            .content {
+                padding: 30px 15px;
+                margin: 15px;
+            }
+
+            .staff-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="top-bar">
+        <div class="top-bar-container">
+            <div id="current-date"></div>
+            <div>Thai Language Department</div>
+        </div>
+    </div>
+
+    <div class="banner">
+        <img src="https://chaiprakarn.ac.th/wp-content/uploads/2025/08/cropped-S__9896022.jpg" alt="โรงเรียนไชยปราการ">
+    </div>
+
+    <nav class="navbar">
+        <ul class="nav-container">
+            <li class="nav-item"><a href="index.html">หน้าแรก</a></li>
+            <li class="nav-item dropdown">
+                <a href="#">ข้อมูลโรงเรียน ▾</a>
+                <div class="dropdown-content">
+                    <a href="history.html">ประวัติโรงเรียน</a>
+                    <a href="basic-info.html">ข้อมูลเบื้องต้น</a>
+                    <a href="vision.html">วิสัยทัศน์ พันธกิจ</a>
+                    <a href="strategy.html">แผนกลยุทธ์</a>
+                    <a href="structure.html">ผังโครงสร้างบริหารงาน</a>
+                    <a href="directors.html">ทำเนียบผู้บริหาร</a>
+                </div>
+            </li>
+            <li class="nav-item dropdown">
+                <a href="#">ข้อมูลบุคลากร ▾</a>
+                <div class="dropdown-content">
+                    <a href="admin-team.html">ผู้บริหาร</a>
+                    <a href="career.html">กลุ่มสาระการงานอาชีพ</a>
+                    <a href="arts.html">กลุ่มสาระศิลปะ</a>
+                    <a href="health.html">กลุ่มสาระสุขศึกษา และพลศึกษา</a>
+                    <a href="foreign.html">กลุ่มสาระภาษาต่างประเทศ</a>
+                    <a href="math.html">กลุ่มสาระคณิตศาสตร์</a>
+                    <a href="thai.html"
+                        style="background: rgba(255,255,255,0.2); color: var(--secondary-color);">กลุ่มสาระภาษาไทย</a>
+                    <a href="social.html">กลุ่มสาระสังคมศึกษาฯ</a>
+                    <a href="science.html">กลุ่มสาระวิทยาศาสตร์ฯ</a>
+                </div>
+            </li>
+            <li class="nav-item"><a href="news.html">จดหมายข่าว</a></li>
+            <li class="nav-item"><a href="contact.html">ติดต่อเรา</a></li>
+        </ul>
+    </nav>
+
+    <div class="content">
+        <h2>บุคลากรกลุ่มสาระการเรียนรู้ภาษาไทย</h2>
+
+        <div class="staff-section">
+            <!-- หัวหน้ากลุ่มสาระ -->
+            <div class="staff-card leader-card">
+                <img src="https://chaiprakarn.ac.th/wp-content/uploads/2024/01/LINE_ALBUM_%E0%B8%A3%E0%B8%B9%E0%B8%9B%E0%B8%9A%E0%B8%B8%E0%B8%84%E0%B8%A5%E0%B8%B2%E0%B8%81%E0%B8%A3%E0%B8%84%E0%B8%A3%E0%B8%B1%E0%B8%9A_%E0%B9%92%E0%B9%94%E0%B9%90%E0%B9%91%E0%B9%90%E0%B9%99_39.jpg"
+                    alt="หัวหน้ากลุ่มสาระภาษาไทย">
+            </div>
+
+            <!-- สมาชิกกลุ่มสาระ -->
+            <div class="staff-grid">
+                <div class="staff-card">
+                    <img src="https://chaiprakarn.ac.th/wp-content/uploads/2024/01/LINE_ALBUM_%E0%B8%A3%E0%B8%B9%E0%B8%9B%E0%B8%9A%E0%B8%B8%E0%B8%84%E0%B8%A5%E0%B8%B2%E0%B8%81%E0%B8%A3%E0%B8%84%E0%B8%A3%E0%B8%B1%E0%B8%9A_%E0%B9%92%E0%B9%94%E0%B9%90%E0%B9%91%E0%B9%90%E0%B9%99_38-1.jpg"
+                        alt="บุคลากรภาษาไทย 2">
+                </div>
+                <div class="staff-card">
+                    <img src="https://chaiprakarn.ac.th/wp-content/uploads/2024/01/LINE_ALBUM_%E0%B8%A3%E0%B8%B9%E0%B8%9B%E0%B8%9A%E0%B8%B8%E0%B8%84%E0%B8%A5%E0%B8%B2%E0%B8%81%E0%B8%A3%E0%B8%84%E0%B8%A3%E0%B8%B1%E0%B8%9A_%E0%B9%92%E0%B9%94%E0%B9%90%E0%B9%91%E0%B9%90%E0%B9%99_57-1.jpg"
+                        alt="บุคลากรภาษาไทย 3">
+                </div>
+                <div class="staff-card">
+                    <img src="https://chaiprakarn.ac.th/wp-content/uploads/2024/01/LINE_ALBUM_%E0%B8%A3%E0%B8%B9%E0%B8%9B%E0%B8%9A%E0%B8%B8%E0%B8%84%E0%B8%A5%E0%B8%B2%E0%B8%81%E0%B8%A3%E0%B8%84%E0%B8%A3%E0%B8%B1%E0%B8%9A_%E0%B9%92%E0%B9%94%E0%B9%90%E0%B9%91%E0%B9%90%E0%B9%99_36.jpg"
+                        alt="บุคลากรภาษาไทย 4">
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        &copy; <span id="year"></span> โรงเรียนไชยปราการ สำนักงานเขตพื้นที่การศึกษามัธยมศึกษาเชียงใหม่
+    </footer>
+
+    <script>
+        const d = new Date();
+        document.getElementById("year").innerHTML = d.getFullYear() + 543;
+        const options = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
+        document.getElementById("current-date").innerHTML = d.toLocaleDateString('th-TH', options);
+    </script>
+</body>
+
+</html>

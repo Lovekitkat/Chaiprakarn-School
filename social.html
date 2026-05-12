@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="th">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>กลุ่มสาระสังคมศึกษา ศาสนา และวัฒนธรรม - โรงเรียนไชยปราการ</title>
+    <link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #2c7ac5;
+            /* สีฟ้าสังคมศึกษา */
+            --accent-color: #f39c12;
+            /* สีทอง/ส้มอิฐ */
+            --bg-light: #f4f7f6;
+            --text-dark: #2c3e50;
+        }
+
+        body {
+            font-family: 'Sarabun', sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: var(--bg-light);
+            color: var(--text-dark);
+            line-height: 1.6;
+        }
+
+        /* --- Top Bar --- */
+        .top-bar {
+            background-color: #ffffff;
+            padding: 10px 0;
+            font-size: 14px;
+            border-bottom: 3px solid var(--primary-color);
+        }
+
+        .top-bar-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            padding: 0 20px;
+        }
+
+        /* --- Banner --- */
+        .banner {
+            width: 100%;
+            background-color: white;
+        }
+
+        .banner img {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            display: block;
+            height: auto;
+        }
+
+        /* --- Navbar --- */
+        .navbar {
+            background-color: var(--primary-color);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            list-style: none;
+            padding: 0;
+            justify-content: center;
+        }
+
+        .nav-item {
+            position: relative;
+        }
+
+        .nav-item a {
+            display: block;
+            padding: 18px 20px;
+            color: white;
+            text-decoration: none;
+            font-weight: 700;
+            transition: 0.3s;
+        }
+
+        .nav-item a:hover {
+            background: #1a5a96;
+            color: var(--accent-color);
+        }
+
+        /* Dropdown */
+        .dropdown-content {
+            display: none;
+            position: absolute;
+            background-color: white;
+            min-width: 260px;
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1);
+            border-top: 4px solid var(--accent-color);
+        }
+
+        .dropdown-content a {
+            color: var(--text-dark) !important;
+            padding: 12px 20px;
+            border-bottom: 1px solid #eee;
+            font-weight: 400;
+        }
+
+        .nav-item:hover .dropdown-content {
+            display: block;
+        }
+
+        /* --- Content Area --- */
+        .content {
+            max-width: 1200px;
+            margin: 40px auto;
+            background: white;
+            padding: 50px 40px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+        }
+
+        h2 {
+            color: var(--primary-color);
+            text-align: center;
+            font-size: 2rem;
+            margin-bottom: 50px;
+            padding-bottom: 15px;
+            border-bottom: 2px dashed #ddd;
+        }
+
+        /* --- Staff Layout --- */
+        .staff-section {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 40px;
+        }
+
+        .staff-card {
+            background: #fff;
+            padding: 15px;
+            border-radius: 12px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+            transition: all 0.3s ease;
+            text-align: center;
+            max-width: 320px;
+            border: 1px solid #eee;
+        }
+
+        .staff-card:hover {
+            transform: scale(1.03);
+            border-color: var(--primary-color);
+        }
+
+        .staff-card img {
+            width: 100%;
+            height: 400px;
+            object-fit: cover;
+            object-position: top;
+            border-radius: 8px;
+            margin-bottom: 15px;
+        }
+
+        .staff-info h3 {
+            margin: 10px 0 5px 0;
+            font-size: 1.2rem;
+            color: var(--primary-color);
+        }
+
+        .staff-info p {
+            margin: 0;
+            font-size: 0.95rem;
+            color: #666;
+        }
+
+        .staff-row {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            flex-wrap: wrap;
+            width: 100%;
+        }
+
+        /* --- Footer --- */
+        footer {
+            text-align: center;
+            padding: 40px 20px;
+            background: #2c3e50;
+            color: #bdc3c7;
+            margin-top: 60px;
+        }
+
+        @media (max-width: 768px) {
+            .nav-container {
+                flex-wrap: wrap;
+            }
+
+            .content {
+                padding: 30px 15px;
+                margin: 15px;
+            }
+
+            .staff-card {
+                max-width: 100%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="top-bar">
+        <div class="top-bar-container">
+            <div id="current-date"></div>
+            <div>Social Studies, Religion and Culture Department</div>
+        </div>
+    </div>
+
+    <div class="banner">
+        <img src="https://chaiprakarn.ac.th/wp-content/uploads/2025/08/cropped-S__9896022.jpg" alt="โรงเรียนไชยปราการ">
+    </div>
+
+    <nav class="navbar">
+        <ul class="nav-container">
+            <li class="nav-item"><a href="index.html">หน้าแรก</a></li>
+            <li class="nav-item dropdown">
+                <a href="#">ข้อมูลโรงเรียน ▾</a>
+                <div class="dropdown-content">
+                    <a href="history.html">ประวัติโรงเรียน</a>
+                    <a href="basic-info.html">ข้อมูลเบื้องต้น</a>
+                    <a href="vision.html">วิสัยทัศน์ พันธกิจ</a>
+                    <a href="strategy.html">แผนกลยุทธ์</a>
+                    <a href="structure.html">ผังโครงสร้างบริหารงาน</a>
+                    <a href="directors.html">ทำเนียบผู้บริหาร</a>
+                </div>
+            </li>
+            <li class="nav-item dropdown">
+                <a href="#">ข้อมูลบุคลากร ▾</a>
+                <div class="dropdown-content">
+                    <a href="admin-team.html">ผู้บริหาร</a>
+                    <a href="career.html">กลุ่มสาระการงานอาชีพ</a>
+                    <a href="arts.html">กลุ่มสาระศิลปะ</a>
+                    <a href="health.html">กลุ่มสาระสุขศึกษาฯ</a>
+                    <a href="foreign.html">กลุ่มสาระภาษาต่างประเทศ</a>
+                    <a href="math.html">กลุ่มสาระคณิตศาสตร์</a>
+                    <a href="thai.html">กลุ่มสาระภาษาไทย</a>
+                    <a href="social.html" style="color: var(--accent-color);">กลุ่มสาระสังคมศึกษาฯ</a>
+                    <a href="science.html">กลุ่มสาระวิทยาศาสตร์ฯ</a>
+                </div>
+            </li>
+            <li class="nav-item"><a href="news.html">จดหมายข่าว</a></li>
+            <li class="nav-item"><a href="contact.html">ติดต่อเรา</a></li>
+        </ul>
+    </nav>
+
+    <div class="content">
+        <h2>บุคลากรกลุ่มสาระการเรียนรู้สังคมศึกษา ศาสนา และวัฒนธรรม</h2>
+
+        <div class="staff-section">
+            <!-- หัวหน้ากลุ่มสาระ -->
+            <div class="staff-card" style="border-top: 5px solid var(--accent-color);">
+                <img src="https://chaiprakarn.ac.th/wp-content/uploads/2024/01/LINE_ALBUM_%E0%B8%A3%E0%B8%B9%E0%B8%9B%E0%B8%9A%E0%B8%B8%E0%B8%84%E0%B8%A5%E0%B8%B2%E0%B8%81%E0%B8%A3%E0%B8%84%E0%B8%A3%E0%B8%B1%E0%B8%9A_%E0%B9%92%E0%B9%94%E0%B9%90%E0%B9%91%E0%B9%90%E0%B9%99_43.jpg"
+                    alt="หัวหน้ากลุ่มสาระสังคมฯ">
+                <div class="staff-info">
+                    <h3>หัวหน้ากลุ่มสาระฯ</h3>
+                    <p>กลุ่มสาระการเรียนรู้สังคมศึกษาฯ</p>
+                </div>
+            </div>
+
+            <!-- สมาชิกกลุ่มสาระ -->
+            <div class="staff-row">
+                <div class="staff-card">
+                    <img src="https://chaiprakarn.ac.th/wp-content/uploads/2024/01/17.png" alt="บุคลากรสังคมศึกษา 2">
+                    <div class="staff-info">
+                        <h3>บุคลากรทางการศึกษา</h3>
+                        <p>กลุ่มสาระการเรียนรู้สังคมศึกษาฯ</p>
+                    </div>
+                </div>
+                <div class="staff-card">
+                    <img src="https://chaiprakarn.ac.th/wp-content/uploads/2024/08/S__4653164_0-450x600.jpg"
+                        alt="บุคลากรสังคมศึกษา 3">
+                    <div class="staff-info">
+                        <h3>บุคลากรทางการศึกษา</h3>
+                        <p>กลุ่มสาระการเรียนรู้สังคมศึกษาฯ</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        &copy; <span id="year"></span> โรงเรียนไชยปราการ สำนักงานเขตพื้นที่การศึกษามัธยมศึกษาเชียงใหม่
+    </footer>
+
+    <script>
+        const d = new Date();
+        document.getElementById("year").innerHTML = d.getFullYear() + 543;
+        const options = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
+        document.getElementById("current-date").innerHTML = d.toLocaleDateString('th-TH', options);
+    </script>
+</body>
+
+</html>
